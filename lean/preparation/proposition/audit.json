@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A singleton orbit is included as its leader alone. On genuine permutations the default lookup value zero is never used.",
+      "clause": "fundamental-bijection",
+      "conclusion": "The resulting word is precisely the fundamental bijection of the input permutation, in the direction from standard cycle form to one-line form.",
+      "definitions": "The image of a positive label uses its position minus one. Iterating this image from a leader until its first return reconstructs its cycle. Filtering labels in ascending order by maximality and concatenating reconstructs the prescribed one-line image.",
+      "dependencies": "This definition uses the finite list of labels, iteration of a function, a decidable maximum test and concatenation of cycles.",
+      "hypotheses": "The permutation condition in avoiders guarantees that labels are positive, each occurs once, and every orbit returns within the word length.",
+      "nonvacuity": "The ascending identity word is a permitted permutation in each positive size and supplies a concrete instance of the construction.",
+      "quantifiers": "For each permutation word of the fixed finite label set, every disjoint cycle has a unique maximal label.",
+      "scope_and_credit": "Section 2 on page 2 of Archer and Laudone defines this bijection. The frozen definition follows the authors’ standard cycle convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Words of length below three have no such sublist. The definition imposes no adjacency restriction on the positions.",
+      "clause": "classical-132-avoidance",
+      "conclusion": "Avoidance means that no such classical subsequence exists, which is the negation of contains132 used in the counted set.",
+      "definitions": "The values named a, b and c in Lean have ascending value order, and their sublist is a, c, b, exactly the relative order one, three, two.",
+      "dependencies": "List.Sublist witnesses occurrence in increasing positions, and the two strict natural-number inequalities guarantee distinct values.",
+      "hypotheses": "The word is a permutation in the counted set, so it has distinct entries from one through its length.",
+      "nonvacuity": "The identity permutation avoids the pattern, while the length-three word one, three, two contains it.",
+      "quantifiers": "The source quantifies over every strictly increasing triple of positions. Lean quantifies over three strictly ordered values and their ordered occurrence.",
+      "scope_and_credit": "This is classical pattern avoidance as defined in Section 2, page 2. The specialized condition is equivalent to the authors’ pattern of length three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index zero is included in the bounded universal quantifier, and the last iterate is included by the weak inequality.",
+      "clause": "iterated-avoider-count",
+      "conclusion": "The cardinality of this set counts the permutations in the authors’ iterated avoidance set, including avoidance of the initial permutation.",
+      "definitions": "A word is counted exactly when it permutes the labels from one through the size and contains no classical 132 pattern at any iterate through the depth.",
+      "dependencies": "The sets are finite subsets of the permutations of a finite list, so their natural cardinalities are ordinary finite counts.",
+      "hypotheses": "The word permutation constraint supplies the domain of the bijection, whose standard cycle construction preserves that finite permutation set at each step.",
+      "nonvacuity": "The increasing word is fixed by the fundamental bijection and avoids the pattern at every depth, so the counted set is nonempty.",
+      "quantifiers": "For every natural size and iteration depth, the set ranges over all permutations and all natural iteration indices at most that depth.",
+      "scope_and_credit": "Section 4 on page 11 defines exactly this set and count. Section 4’s continuous avoidance condition is retained throughout the table.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size one or two, all iterates avoid a length-three pattern, giving counts of one and two. At size two the row for depth three happens to agree, while the depth-four, depth-five and depth-six-or-higher formulas do not.",
+      "clause": "common-size-domain",
+      "conclusion": "All four formula conclusions are inside the same universal size quantifier and its lower-bound hypothesis.",
+      "definitions": "The size determines the finite label set and the length of each permutation word in all four counts.",
+      "dependencies": "Natural subtraction in the third and fourth formulas equals ordinary subtraction because the size is at least three.",
+      "hypotheses": "The common size condition is length at least three. The source table provides four rows after the separately displayed second-iterate formula and leaves its own lower endpoint implicit.",
+      "nonvacuity": "The allowed sizes include three and all greater integers, and the finite permutation set contains the increasing permutation at each of these sizes.",
+      "quantifiers": "Every integer size at least three is represented by a natural number satisfying the lower bound in the Lean implication.",
+      "scope_and_credit": "The lower endpoint is explicitly explained in the frozen assumptions and agrees with the common range in the Trureturing theorem. The original authors’ four table rows remain the question being proved.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower bound ensures ordinary nonnegative subtraction. The formula also happens to agree at size two, which is outside the common four-row quantifier.",
+      "clause": "depth-3",
+      "conclusion": "The equality at iteration depth three gives three times the size minus four.",
+      "definitions": "The natural cardinality counts the finite set of permutations whose initial word and each iterate up to the specified depth avoid the pattern.",
+      "dependencies": "The two exact definitions of the fundamental bijection and classical 132-avoidance feed the finite avoiders set and its natural cardinality.",
+      "hypotheses": "The only additional size restriction is the stated common lower bound of three, with all iterations from zero through the fixed depth checked.",
+      "nonvacuity": "At size three the formula prescribes five among the six possible permutations, and the actual counted set contains the increasing permutation.",
+      "quantifiers": "For every natural size at least three the table fixes the iteration depth to 3 and requires the corresponding equality.",
+      "scope_and_credit": "This row was explicitly conjectured in the table of Conjecture 4.5 on page 15 by Kassie Archer and Robert P. Laudone in the July 2024 version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size three the right side is five. At size two the true count is two, whereas the expression gives three.",
+      "clause": "depth-4",
+      "conclusion": "The equality at iteration depth four gives twice the size minus one.",
+      "definitions": "The natural cardinality counts the finite set of permutations whose initial word and each iterate up to the specified depth avoid the pattern.",
+      "dependencies": "The two exact definitions of the fundamental bijection and classical 132-avoidance feed the finite avoiders set and its natural cardinality.",
+      "hypotheses": "The only additional size restriction is the stated common lower bound of three, with all iterations from zero through the fixed depth checked.",
+      "nonvacuity": "At size three the formula prescribes five among the six possible permutations, and the actual counted set contains the increasing permutation.",
+      "quantifiers": "For every natural size at least three the table fixes the iteration depth to 4 and requires the corresponding equality.",
+      "scope_and_credit": "This row was explicitly conjectured in the table of Conjecture 4.5 on page 15 by Kassie Archer and Robert P. Laudone in the July 2024 version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size three the right side is five. At size two the true count is two, whereas the expression gives four.",
+      "clause": "depth-5",
+      "conclusion": "The equality at iteration depth five gives the size plus two.",
+      "definitions": "The natural cardinality counts the finite set of permutations whose initial word and each iterate up to the specified depth avoid the pattern.",
+      "dependencies": "The two exact definitions of the fundamental bijection and classical 132-avoidance feed the finite avoiders set and its natural cardinality.",
+      "hypotheses": "The only additional size restriction is the stated common lower bound of three, with all iterations from zero through the fixed depth checked.",
+      "nonvacuity": "At size three the formula prescribes five among the six possible permutations, and the actual counted set contains the increasing permutation.",
+      "quantifiers": "For every natural size at least three the table fixes the iteration depth to 5 and requires the corresponding equality.",
+      "scope_and_credit": "This row was explicitly conjectured in the table of Conjecture 4.5 on page 15 by Kassie Archer and Robert P. Laudone in the July 2024 version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Depth six itself is included. For size one and size two there are only one and two permutations respectively, so the common lower bound matters.",
+      "clause": "depth-six-and-higher",
+      "conclusion": "The cardinality equals five for each allowed depth, exactly the constant last row of the source table.",
+      "definitions": "The natural cardinality counts the finite set of permutations whose initial word and each iterate up to the specified depth avoid the pattern.",
+      "dependencies": "The two exact definitions of the fundamental bijection and classical 132-avoidance feed the finite avoiders set and its natural cardinality.",
+      "hypotheses": "The size is at least three and the iteration depth is at least six, with every earlier iterate also required to avoid the pattern.",
+      "nonvacuity": "The hypotheses admit every pair of size and depth satisfying their bounds, including size three and depth six. The increasing word is always counted.",
+      "quantifiers": "Inside the universal size quantifier, every natural iteration depth at least six is universally quantified without an upper bound.",
+      "scope_and_credit": "This row was explicitly conjectured in the table of Conjecture 4.5 on page 15 by Kassie Archer and Robert P. Laudone in the July 2024 version.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "52f335b4b0ab71e562b2f1a0993371805abe4809bb55fd14469a8c2bc2b3668b",
+  "repository": "lean4human/L4H-20261211-163123-2A48-ArcherLaudoneHigherIterateAvoidanceCounts",
+  "reviewer_operation": "site-review-gb_geCYGvUQPo15GkYu4ypgBdB3ViDbX5Cs7rypaRIg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original Archer–Laudone preprint, arXiv:2407.06338v1 dated 8 July 2024, states the distinct higher-iterate question explicitly in Section 4, page 15, immediately following the second-iterate formula: “The conjectured values for k ≥ 3 are found in the table below.” The table contains exactly the four counts audited here, with definitions on pages 2 and 11. Both decoded language fields and the frozen README agree on the full table and continuous avoidance from depth zero. The original table leaves the common size endpoint implicit. The frozen scope of sizes at least three makes the common range explicit, gives the small-size counts in its assumptions and records the matching range of the fixed upstream theorem. The original second-iterate quasipolynomial is separately registered and proved. The target accounts for all four higher-iterate rows without requiring any fixed-point condition. The original paper credits the conjecture to Kassie Archer and Robert P. Laudone and the fixed prior-solution reference credits the subsequent Trureturing contributors.",
+  "source_digest": "d9373ea7ff4b2e7b13174a8f5594ef0e479d4e95bbc5a3d73658317c72e042da",
+  "target_id": "proposition"
+}

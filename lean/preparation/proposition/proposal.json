@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a permutation $\\pi$ of $[n]=\\{1,\\ldots,n\\}$, write each disjoint cycle starting with its largest entry and order the cycles by increasing largest entry. Erasing the parentheses gives the one-line notation of the fundamental bijection $\\theta(\\pi)$.",
+      "id": "fundamental-bijection",
+      "lean_fragment": "def ArcherLaudoneHigher132.image (word : List ℕ) (label : ℕ) : ℕ :=\n  word.getD (label - 1) 0\n\ndef ArcherLaudoneHigher132.cycleFrom (word : List ℕ) (leader : ℕ) : List ℕ :=\n  leader :: ((List.range word.length).map fun i => (image word)^[i + 1] leader).takeWhile\n    (· ≠ leader)\n\ndef ArcherLaudoneHigher132.IsLeader (word : List ℕ) (label : ℕ) : Prop :=\n  ∀ value ∈ cycleFrom word label, value ≤ label\n\ninstance (word : List ℕ) (label : ℕ) : Decidable (ArcherLaudoneHigher132.IsLeader word label) := by\n  unfold ArcherLaudoneHigher132.IsLeader\n  infer_instance\n\ndef ArcherLaudoneHigher132.theta (word : List ℕ) : List ℕ :=\n  ((List.range' 1 word.length).filter fun label => decide (IsLeader word label)).flatMap\n    (cycleFrom word)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A permutation $w$ avoids $132$ when there are no positions $a<b<c$ with $w_a<w_c<w_b$. The positions may be nonconsecutive.",
+      "id": "classical-132-avoidance",
+      "lean_fragment": "def ArcherLaudoneHigher132.contains132 (word : List ℕ) : Prop :=\n  ∃ a b c : ℕ, a < b ∧ b < c ∧ [a, c, b].Sublist word",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $t_n^k(132)$ count the permutations $\\pi$ for which every $\\theta^i(\\pi)$ with $0\\le i\\le k$ avoids the pattern $132$, where $\\theta^0$ is the identity.",
+      "id": "iterated-avoider-count",
+      "lean_fragment": "def ArcherLaudoneHigher132.avoiders (n k : ℕ) : Set (List ℕ) :=\n  {word | word.Perm (List.range' 1 n) ∧ ∀ i ≤ k, ¬ contains132 (theta^[i] word)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every integer $n\\ge 3$ the following formulas hold.",
+      "id": "common-size-domain",
+      "lean_fragment": "∀ n : ℕ, 3 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nt_n^k(132)=\n\\begin{cases}\n3n-4 & k=3,\\\\\n2n-1 & k=4,\\\\\nn+2 & k=5,\\\\\n5 & k\\ge 6.\n\\end{cases}\n$$",
+      "id": "depth-3",
+      "lean_fragment": "(ArcherLaudoneHigher132.avoiders n 3).ncard = 3 * n - 4",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nt_n^k(132)=\n\\begin{cases}\n3n-4 & k=3,\\\\\n2n-1 & k=4,\\\\\nn+2 & k=5,\\\\\n5 & k\\ge 6.\n\\end{cases}\n$$",
+      "id": "depth-4",
+      "lean_fragment": "(ArcherLaudoneHigher132.avoiders n 4).ncard = 2 * n - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nt_n^k(132)=\n\\begin{cases}\n3n-4 & k=3,\\\\\n2n-1 & k=4,\\\\\nn+2 & k=5,\\\\\n5 & k\\ge 6.\n\\end{cases}\n$$",
+      "id": "depth-5",
+      "lean_fragment": "(ArcherLaudoneHigher132.avoiders n 5).ncard = n + 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nt_n^k(132)=\n\\begin{cases}\n3n-4 & k=3,\\\\\n2n-1 & k=4,\\\\\nn+2 & k=5,\\\\\n5 & k\\ge 6.\n\\end{cases}\n$$",
+      "id": "depth-six-and-higher",
+      "lean_fragment": "∀ k : ℕ, 6 ≤ k → (ArcherLaudoneHigher132.avoiders n k).ncard = 5",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-456756fb0a9825ea8a5764b7aa7ed772a7298061",
+  "reading": {
+    "en": {
+      "contribution": "This target isolates the four higher-iteration rows of Conjecture Four point Five, with the common size range of at least three made explicit. It defines the fundamental bijection on permutation words and asks for the exact count through every specified depth.",
+      "credit": "Kassie Archer and Robert P. Laudone posed the table in their July 2024 preprint Pattern avoidance and the fundamental bijection, Section Four, page fifteen. Trureturing contributors established these counts in Enumeration of Iterated 132-Avoiders, Theorem One point One, at the fixed upstream declaration. The separately registered second-iterate formula already has an accepted Lean4Human proof.",
+      "motivation": "The authors studied how long classical pattern avoidance persists under the fundamental bijection. Their conjecture predicted precise counts of permutations avoiding the pattern one-three-two through the third, fourth and fifth iterations, followed by a constant count from the sixth iteration onward.",
+      "statement": "For a permutation $\\pi$ of $[n]=\\{1,\\ldots,n\\}$, write each disjoint cycle starting with its largest entry and order the cycles by increasing largest entry. Erasing the parentheses gives the one-line notation of the fundamental bijection $\\theta(\\pi)$.\n\nLet $t_n^k(132)$ count the permutations $\\pi$ for which every $\\theta^i(\\pi)$ with $0\\le i\\le k$ avoids the pattern $132$, where $\\theta^0$ is the identity. Prove that for every integer $n\\ge 3$ the following formulas hold.\n\n$$\nt_n^k(132)=\n\\begin{cases}\n3n-4 & k=3,\\\\\n2n-1 & k=4,\\\\\nn+2 & k=5,\\\\\n5 & k\\ge 6.\n\\end{cases}\n$$",
+      "title": "Archer–Laudone’s higher-iterate counts for permutations avoiding 132"
+    },
+    "zh": {
+      "contribution": "本命题独立登记猜想四点五中高次迭代的四行公式，明确共同适用的排列长度至少为三。通过单行排列、标准循环形式和经典子序列定义基本双射与模式避免，要求给出直到指定迭代深度的精确计数。",
+      "credit": "Kassie Archer 与 Robert P. Laudone 在二〇二四年七月的预印本《Pattern avoidance and the fundamental bijection》第四节第十五页提出该表。Trureturing 贡献者在《Enumeration of Iterated 132-Avoiders》定理一点一的固定上游声明中证明这些公式。独立登记的二次迭代公式已有 Lean4Human 验收证明。",
+      "motivation": "原作者研究经典模式避免在基本双射的连续迭代下能够保持多久。论文猜测直至第三、第四和第五次迭代的累计一三二模式避免计数分别具有精确公式，并且从第六次起计数恒为五。",
+      "statement": "设 $\\pi$ 是 $[n]=\\{1,\\ldots,n\\}$ 上的排列。将每个不相交循环的最大元素写在首位，再按各循环的最大元素递增排列。去掉括号后所得的单行排列即为基本双射的像 $\\theta(\\pi)$。\n\n记 $t_n^k(132)$ 为满足下述条件的排列 $\\pi$ 的个数。对每个 $0\\le i\\le k$，$\\theta^i(\\pi)$ 都避免模式 $132$，其中 $\\theta^0$ 为恒等映射。证明对每个整数 $n\\ge 3$，下列公式成立。\n\n$$\nt_n^k(132)=\n\\begin{cases}\n3n-4 & k=3,\\\\\n2n-1 & k=4,\\\\\nn+2 & k=5,\\\\\n5 & k\\ge 6.\n\\end{cases}\n$$",
+      "title": "Archer–Laudone 猜想 4.5 中避免 132 模式的高次迭代计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-163123-2A48-ArcherLaudoneHigherIterateAvoidanceCounts",
+  "review_scope": {
+    "boundary_cases": "At sizes one and two every permutation and iterate avoids a pattern of length three, so counts are respectively one and two for every depth. The source table does not repeat a lower bound after the second-iterate formula. The frozen common bound of three agrees with all four rows, including size three and depth six. The third-iterate row also agrees at size two.",
+    "correspondence": {
+      "conclusion": "For all sizes at least three, the third count is three times the size minus four, the fourth twice the size minus one, the fifth the size plus two, and the count for every depth of at least six is five.",
+      "correspondence": "The Lean permutation constraint enforces the exact finite label set. The cycle construction, ordered leaders and concatenation realize the bijection. The ordered three-value sublist realizes classical containment, the bounded universal quantifier realizes avoidance at every depth and the four cardinality equalities realize every table row.",
+      "definitions": "Section 2 on page 2 defines standard cycle notation, the fundamental bijection and classical pattern avoidance. Section 4 on page 11 counts permutations that avoid the pattern under every iterate through the specified depth, including the initial word.",
+      "hypotheses": "All sizes at least three are included. The frozen assumptions explain the table’s implicit common lower endpoint using the trivial counts at sizes one and two. Iteration depths are natural numbers, and the table fixes depths three through five and all depths at least six.",
+      "reviewer": "site-review-gb_geCYGvUQPo15GkYu4ypgBdB3ViDbX5Cs7rypaRIg",
+      "scope": "The proof obligation is the four explicit higher-iterate formulas in the table. The original second-iterate formula is covered by the separate accepted problem L4H-20261209-051730-3B1A-ArcherLaudoneThetaIterate132. The later fixed-permutation questions in Section 5 have a different counting predicate.",
+      "source_statement": "Conjecture 4.5 on page 15 separately asks for the second-iterate quasipolynomial and presents a table of the values for every larger iteration depth. This target covers the entire four-row table."
+    },
+    "dependencies": "The frozen target uses only Mathlib and explicit definitions of the permutation words, cycles, leaders and classical containment. The separately cited Trureturing theorem proves its four formulas through its second conjunct at the recorded revision, with a bridge between the two avoider definitions.",
+    "domains": "Permutation sizes, iteration depths and labels are natural numbers, and a one-line word permutes exactly the labels from one to its prescribed size. The finite word sets thus have ordinary natural cardinalities.",
+    "nonvacuity": "For all admitted sizes the increasing permutation belongs to the counted set for every depth because it is fixed by the standard-cycle bijection and has no 132 subsequence. All four equalities therefore constrain actual finite counts.",
+    "preparer": "site-publication-456756fb0a9825ea8a5764b7aa7ed772a7298061",
+    "reviewer": "site-review-gb_geCYGvUQPo15GkYu4ypgBdB3ViDbX5Cs7rypaRIg",
+    "source_sha256": "d9373ea7ff4b2e7b13174a8f5594ef0e479d4e95bbc5a3d73658317c72e042da",
+    "target_digest": "d5660adb0cc118301d24763fec203d011302efd76363f68758129e9a56269c3c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kassie Archer",
+      "Robert P. Laudone"
+    ],
+    "locator": "Section 4, p. 15, Conjecture 4.5, all four rows of the table following the second-iterate formula.",
+    "path": "README.md",
+    "prior_credit": "Kassie Archer and Robert P. Laudone conjectured the four counts in 2024. Trureturing’s Enumeration of Iterated 132-Avoiders proves all four rows for permutation sizes at least three. The separate second-iterate formula already has a verified proof in Lean4Human.\n\nKassie Archer 与 Robert P. Laudone 于 2024 年提出这四行计数公式。Trureturing 的《Enumeration of Iterated 132-Avoiders》证明了排列长度至少为三时的四行公式。独立的二次迭代公式已在 Lean4Human 通过证明验收。",
+    "revision": "456756fb0a9825ea8a5764b7aa7ed772a7298061",
+    "sha256": "d9373ea7ff4b2e7b13174a8f5594ef0e479d4e95bbc5a3d73658317c72e042da"
+  },
+  "source_digest": "d9373ea7ff4b2e7b13174a8f5594ef0e479d4e95bbc5a3d73658317c72e042da",
+  "sources": {
+    "README.md": {
+      "sha256": "d9373ea7ff4b2e7b13174a8f5594ef0e479d4e95bbc5a3d73658317c72e042da"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef ArcherLaudoneHigher132.image (word : List ℕ) (label : ℕ) : ℕ :=\n  word.getD (label - 1) 0\n\ndef ArcherLaudoneHigher132.cycleFrom (word : List ℕ) (leader : ℕ) : List ℕ :=\n  leader :: ((List.range word.length).map fun i => (image word)^[i + 1] leader).takeWhile\n    (· ≠ leader)\n\ndef ArcherLaudoneHigher132.IsLeader (word : List ℕ) (label : ℕ) : Prop :=\n  ∀ value ∈ cycleFrom word label, value ≤ label\n\ninstance (word : List ℕ) (label : ℕ) : Decidable (ArcherLaudoneHigher132.IsLeader word label) := by\n  unfold ArcherLaudoneHigher132.IsLeader\n  infer_instance\n\ndef ArcherLaudoneHigher132.theta (word : List ℕ) : List ℕ :=\n  ((List.range' 1 word.length).filter fun label => decide (IsLeader word label)).flatMap\n    (cycleFrom word)\n\ndef ArcherLaudoneHigher132.contains132 (word : List ℕ) : Prop :=\n  ∃ a b c : ℕ, a < b ∧ b < c ∧ [a, c, b].Sublist word\n\ndef ArcherLaudoneHigher132.avoiders (n k : ℕ) : Set (List ℕ) :=\n  {word | word.Perm (List.range' 1 n) ∧ ∀ i ≤ k, ¬ contains132 (theta^[i] word)}\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n →\n    (ArcherLaudoneHigher132.avoiders n 3).ncard = 3 * n - 4 ∧\n    (ArcherLaudoneHigher132.avoiders n 4).ncard = 2 * n - 1 ∧\n    (ArcherLaudoneHigher132.avoiders n 5).ncard = n + 2 ∧\n    ∀ k : ℕ, 6 ≤ k → (ArcherLaudoneHigher132.avoiders n k).ncard = 5\n",
+    "state": "preparing",
+    "target_digest": "d5660adb0cc118301d24763fec203d011302efd76363f68758129e9a56269c3c"
+  },
+  "target_id": "proposition"
+}
