@@ -24,6 +24,30 @@
           "value": "四行公式给出第三次及以后各次迭代的精确计数，并说明长度至少为三时，从第六次迭代起计数恒为五。"
         }
       },
+      "review": {
+        "boundary_cases": "At sizes one and two every permutation and iterate avoids a pattern of length three, so counts are respectively one and two for every depth. The source table does not repeat a lower bound after the second-iterate formula. The frozen common bound of three agrees with all four rows, including size three and depth six. The third-iterate row also agrees at size two.",
+        "correspondence": {
+          "conclusion": "For all sizes at least three, the third count is three times the size minus four, the fourth twice the size minus one, the fifth the size plus two, and the count for every depth of at least six is five.",
+          "correspondence": "The Lean permutation constraint enforces the exact finite label set. The cycle construction, ordered leaders and concatenation realize the bijection. The ordered three-value sublist realizes classical containment, the bounded universal quantifier realizes avoidance at every depth and the four cardinality equalities realize every table row.",
+          "definitions": "Section 2 on page 2 defines standard cycle notation, the fundamental bijection and classical pattern avoidance. Section 4 on page 11 counts permutations that avoid the pattern under every iterate through the specified depth, including the initial word.",
+          "hypotheses": "All sizes at least three are included. The frozen assumptions explain the table’s implicit common lower endpoint using the trivial counts at sizes one and two. Iteration depths are natural numbers, and the table fixes depths three through five and all depths at least six.",
+          "reviewer": "site-review-gb_geCYGvUQPo15GkYu4ypgBdB3ViDbX5Cs7rypaRIg",
+          "scope": "The proof obligation is the four explicit higher-iterate formulas in the table. The original second-iterate formula is covered by the separate accepted problem L4H-20261209-051730-3B1A-ArcherLaudoneThetaIterate132. The later fixed-permutation questions in Section 5 have a different counting predicate.",
+          "source_statement": "Conjecture 4.5 on page 15 separately asks for the second-iterate quasipolynomial and presents a table of the values for every larger iteration depth. This target covers the entire four-row table."
+        },
+        "dependencies": "The frozen target uses only Mathlib and explicit definitions of the permutation words, cycles, leaders and classical containment. The separately cited Trureturing theorem proves its four formulas through its second conjunct at the recorded revision, with a bridge between the two avoider definitions.",
+        "domains": "Permutation sizes, iteration depths and labels are natural numbers, and a one-line word permutes exactly the labels from one to its prescribed size. The finite word sets thus have ordinary natural cardinalities.",
+        "evidence": {
+          "audit_sha256": "e858aa00390bb099ee0a74bb4fa403fbc403c93cbf5ad92df469a3b75d8b0bf3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "52f335b4b0ab71e562b2f1a0993371805abe4809bb55fd14469a8c2bc2b3668b"
+        },
+        "nonvacuity": "For all admitted sizes the increasing permutation belongs to the counted set for every depth because it is fixed by the standard-cycle bijection and has no 132 subsequence. All four equalities therefore constrain actual finite counts.",
+        "preparer": "site-publication-456756fb0a9825ea8a5764b7aa7ed772a7298061",
+        "reviewer": "site-review-gb_geCYGvUQPo15GkYu4ypgBdB3ViDbX5Cs7rypaRIg",
+        "source_sha256": "d9373ea7ff4b2e7b13174a8f5594ef0e479d4e95bbc5a3d73658317c72e042da",
+        "target_digest": "d5660adb0cc118301d24763fec203d011302efd76363f68758129e9a56269c3c"
+      },
       "source": {
         "authors": [
           "Kassie Archer",
@@ -35,7 +59,7 @@
         "revision": "456756fb0a9825ea8a5764b7aa7ed772a7298061",
         "sha256": "d9373ea7ff4b2e7b13174a8f5594ef0e479d4e95bbc5a3d73658317c72e042da"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d5660adb0cc118301d24763fec203d011302efd76363f68758129e9a56269c3c"
     }
   }
