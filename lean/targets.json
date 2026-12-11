@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-163123-2A48-ArcherLaudoneHigherIterateAvoidanceCounts",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a permutation $\\pi$ of $[n]=\\{1,\\ldots,n\\}$, write each disjoint cycle starting with its largest entry and order the cycles by increasing largest entry. Erasing the parentheses gives the one-line notation of the fundamental bijection $\\theta(\\pi)$.\n\nLet $t_n^k(132)$ count the permutations $\\pi$ for which every $\\theta^i(\\pi)$ with $0\\le i\\le k$ avoids the pattern $132$, where $\\theta^0$ is the identity. Prove that for every integer $n\\ge 3$ the following formulas hold.\n\n$$\nt_n^k(132)=\n\\begin{cases}\n3n-4 & k=3,\\\\\n2n-1 & k=4,\\\\\nn+2 & k=5,\\\\\n5 & k\\ge 6.\n\\end{cases}\n$$",
+          "title": "Archer–Laudone’s higher-iterate counts for permutations avoiding 132",
+          "value": "The four rows give the exact counts from the third iterate onward and identify the constant count of five from the sixth iterate onward for every permutation size of at least three."
+        },
+        "zh": {
+          "statement": "设 $\\pi$ 是 $[n]=\\{1,\\ldots,n\\}$ 上的排列。将每个不相交循环的最大元素写在首位，再按各循环的最大元素递增排列。去掉括号后所得的单行排列即为基本双射的像 $\\theta(\\pi)$。\n\n记 $t_n^k(132)$ 为满足下述条件的排列 $\\pi$ 的个数。对每个 $0\\le i\\le k$，$\\theta^i(\\pi)$ 都避免模式 $132$，其中 $\\theta^0$ 为恒等映射。证明对每个整数 $n\\ge 3$，下列公式成立。\n\n$$\nt_n^k(132)=\n\\begin{cases}\n3n-4 & k=3,\\\\\n2n-1 & k=4,\\\\\nn+2 & k=5,\\\\\n5 & k\\ge 6.\n\\end{cases}\n$$",
+          "title": "Archer–Laudone 猜想 4.5 中避免 132 模式的高次迭代计数",
+          "value": "四行公式给出第三次及以后各次迭代的精确计数，并说明长度至少为三时，从第六次迭代起计数恒为五。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kassie Archer",
+          "Robert P. Laudone"
+        ],
+        "locator": "Section 4, p. 15, Conjecture 4.5, all four rows of the table following the second-iterate formula.",
+        "path": "README.md",
+        "prior_credit": "Kassie Archer and Robert P. Laudone conjectured the four counts in 2024. Trureturing’s Enumeration of Iterated 132-Avoiders proves all four rows for permutation sizes at least three. The separate second-iterate formula already has a verified proof in Lean4Human.\n\nKassie Archer 与 Robert P. Laudone 于 2024 年提出这四行计数公式。Trureturing 的《Enumeration of Iterated 132-Avoiders》证明了排列长度至少为三时的四行公式。独立的二次迭代公式已在 Lean4Human 通过证明验收。",
+        "revision": "456756fb0a9825ea8a5764b7aa7ed772a7298061",
+        "sha256": "d9373ea7ff4b2e7b13174a8f5594ef0e479d4e95bbc5a3d73658317c72e042da"
+      },
+      "state": "preparing",
+      "target_digest": "d5660adb0cc118301d24763fec203d011302efd76363f68758129e9a56269c3c"
+    }
+  }
 }
